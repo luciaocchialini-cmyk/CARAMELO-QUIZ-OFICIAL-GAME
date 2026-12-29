@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caramelo Quiz: A Série</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Todos os jogos do Caramelo Quiz em um app só. É só tocar e jogar!">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caramelo Quiz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/caramelo-serie-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/caramelo-serie-180.png">
+<style>
+@font-face{font-family:Paint;src:url(fontes/caramelo-paint.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;color-scheme:light;font:19px/1.25 Paint,"Comic Sans MS",cursive;-webkit-tap-highlight-color:transparent}
+main{width:min(100%,1000px);min-height:100vh;margin:auto;padding:14px 16px 20px;display:flex;flex-direction:column}
+.topo{display:flex;justify-content:flex-end}
+button{font:inherit;color:inherit;cursor:pointer;border:5px solid #7c3a10;border-radius:7px;background:#d98c3b;padding:6px 16px;min-height:50px;-webkit-text-stroke:.03em}
+#idioma{background:#fff;min-height:42px;border-width:4px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;text-align:center;margin-bottom:18px}
+h1{font-weight:400;margin:0;font-size:clamp(44px,13vw,104px);line-height:.88;-webkit-text-stroke:.022em}
+h1 span{display:block;font-size:.74em}h1 small{display:block;font-size:.4em;line-height:1.1;margin-top:.25em;color:#7c3a10}
+header svg{width:100%;max-width:170px;justify-self:center;height:auto;overflow:visible}header :last-child svg{transform:scaleX(-1)}
+#jogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:14px;flex:1;align-content:start}
+#jogos a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:6px solid #7c3a10;border-radius:10px;background:#d98c3b;color:#000;text-align:center;text-decoration:none;line-height:1.1}
+#jogos a:active{transform:translateY(3px)}
+@media(hover:hover){#jogos a:hover,button:hover{background:#eba654}}
+a:focus-visible,button:focus-visible{outline:4px solid #1b62d1;outline-offset:3px}
+#jogos img{width:min(100%,128px);height:auto;border-radius:22%;border:4px solid #000}
+#jogos b{font-weight:400;font-size:24px;-webkit-text-stroke:.03em}#jogos i{font-style:normal;font-size:17px;flex:1}
+#jogos u{text-decoration:none;font-size:16px;padding:3px 10px;border:3px solid #000;border-radius:20px;background:#fff}#jogos .zerou{background:#ffe27a}
+.baixo{text-align:center;margin:20px 0 14px}
+footer{font:14px/1.4 Arial,sans-serif;text-align:center}footer a{color:inherit}
+@media(max-width:600px){header{grid-template-columns:1fr 1fr;gap:4px 30px;margin-bottom:12px}h1{grid-column:1/-1;grid-row:1}header svg{max-width:92px}#jogos{gap:10px}#jogos img{width:min(100%,104px)}#jogos b{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topo"><button id="idioma"></button></div>
+  <header><div id="c1"></div><h1>Caramelo<span>Quiz</span><small data-en="All the games">A Série Completa</small></h1><div id="c2"></div></header>
+  <nav id="jogos"></nav>
+  <p class="baixo"><button id="sorteia" data-en="Pick one for me!">Escolha um para mim!</button></p>
+  <footer><span data-en="Fan games inspired by Gênio Quiz by André Birnfeld. Icon photo: Tet, on">Jogos de fã, inspirados no Gênio Quiz de André Birnfeld. Foto dos ícones: Tet, no</span> <a href="https://commons.wikimedia.org/wiki/File:Cachorro_esperando_na_ado%C3%A7%C3%A3o_2_20240623-DSC03735_01.jpg">Wikimedia Commons</a> (CC0).</footer>
+</main>
+<script src="6/desenhos.js"></script>
+<script src="jogos.js"></script>
+<script>
+const $ = i => document.getElementById(i), le = id => { try { return JSON.parse(localStorage.getItem(id)) || {}; } catch { return {}; } }, grava = (id, m) => { try { localStorage.setItem(id, JSON.stringify(m)); } catch {} };
+let en = (le('caramelo-serie').idioma || (/^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en')) === 'en';
+document.querySelectorAll('[data-en]').forEach(e => e.dataset.pt = e.textContent);
+function pinta() {
+  document.documentElement.lang = en ? 'en' : 'pt-BR'; $('idioma').textContent = en ? 'Português' : 'English';
+  document.querySelectorAll('[data-en]').forEach(e => e.textContent = e.dataset[en ? 'en' : 'pt']);
+  $('jogos').replaceChildren(...SERIE.map(j => {
+    const m = le(j.id), rec = Math.max(0, ...Object.values(m.rec || {})), a = document.createElement('a'), zerou = rec >= j.total;
+    const nome = j.n === 'copa' ? (en ? 'World Cup' : 'da Copa') : 'Quiz ' + j.n;
+    const estado = zerou ? (en ? 'Beaten!' : 'Zerado!') : m.run ? (en ? `Go on: question ${m.run.i}` : `Parou na ${m.run.i}`) : rec ? (en ? `Best: ${rec} of ${j.total}` : `Recorde: ${rec} de ${j.total}`) : (en ? `${j.total} questions` : `${j.total} perguntas`);
+    a.href = j.n + '/'; a.innerHTML = `<img src="${j.icone}" alt="" width="128" height="128"><b>${nome}</b><i>${en ? j.en : j.sub}</i><u class="${zerou ? 'zerou' : ''}">${estado}</u>`; return a;
+  }));
+}
+$('idioma').onclick = () => { en = !en; const idioma = en ? 'en' : 'pt'; grava('caramelo-serie', { idioma }); SERIE.forEach(j => grava(j.id, { ...le(j.id), idioma })); pinta(); }; // vale para todos os jogos
+$('sorteia').onclick = () => location.href = SERIE[Math.floor(Math.random() * SERIE.length)].n + '/';
+$('c1').innerHTML = caramelo(['oculos', 'gravata']); $('c2').innerHTML = caramelo(['capa', 'coroa']);
+pinta(); addEventListener('pageshow', pinta); // atualiza os recordes ao voltar de um jogo
+if (location.hostname.endsWith('github.io') && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
