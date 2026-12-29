@@ -3,7 +3,7 @@ import json, os, re, shutil, subprocess
 AQUI = os.path.dirname(os.path.abspath(__file__)); PAI = os.path.dirname(AQUI)
 JOGOS = [('1', 'genio-quiz-caramelo-1', 'O começo da confusão', 'Where it all began'), ('2', 'genio-quiz-caramelo-2', 'Muito mais trollagem', 'A lot more trolling'),
          ('3', 'caramelo-quiz-3', 'Só futebol', 'All about soccer'), ('copa', 'caramelo-quiz-copa', 'Especial com Rodrigo', 'Special with Rodrigo'),
-         ('4', 'caramelo-quiz-4', 'Enigmas do bairro', 'Riddles around the block'), ('5', 'caramelo-quiz-5', 'A Torre Impossível', 'The Impossible Tower'), ('6', 'caramelo-quiz-6', 'A Coroa Roubada', 'The Stolen Crown')]
+         ('4', 'caramelo-quiz-4', 'Bairro do Caramelo', "Caramelo's Neighborhood"), ('5', 'caramelo-quiz-5', 'A Torre Impossível', 'The Impossible Tower'), ('6', 'caramelo-quiz-6', 'A Coroa Roubada', 'The Stolen Crown')]
 lista = []
 for n, pasta, sub, en in JOGOS:
     de, para = f'{PAI}/{pasta}', f'{AQUI}/{n}'

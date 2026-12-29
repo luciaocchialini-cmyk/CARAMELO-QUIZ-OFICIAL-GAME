@@ -36,8 +36,8 @@ const SERIE = [
   "n": "4",
   "id": "caramelo-quiz-4",
   "total": 50,
-  "sub": "Enigmas do bairro",
-  "en": "Riddles around the block",
+  "sub": "Bairro do Caramelo",
+  "en": "Caramelo's Neighborhood",
   "icone": "4/icons/caramelo-quiz-4-180.png"
  },
  {
