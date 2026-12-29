@@ -17,17 +17,14 @@ for n, pasta, sub, en in JOGOS:
     h = re.sub(r'(apple-mobile-web-app-title" content=")[^"]*', r'\1Caramelo Quiz', h)
     # botão para voltar à lista de jogos
     h, a = re.subn(r'(<section id="menu"[^>]*>)', r'\1\n  <a class="b" id="serie0" href="../">← Jogos</a>', h, count=1)
-    h = h.replace('</style>', '#serie0{position:absolute;z-index:3;top:8px;left:%dpx;min-height:42px;padding:0 12px;border-width:4px;background:#fff;font-size:18px;display:flex;align-items:center;text-decoration:none;color:#000}\n</style>' % (68 if n == '6' else 12), 1)
+    h = h.replace('</style>', '#serie0{position:absolute;z-index:3;top:8px;left:12px;min-height:42px;padding:0 12px;border-width:4px;background:#fff;font-size:18px;display:flex;align-items:center;text-decoration:none;color:#000}\n</style>' , 1)
     h, b = re.subn(r'(<script src="jogo\.js[^"]*"></script>)', r"<script>EN.textos['← Jogos'] = '← Games';</script>\n\1", h)
     j = open(f'{para}/jogo.js').read()
     j, c = re.subn(r"register\('sw\.js'\)", "register('../sw.js')", j)
-    if n == '6':
-        j = j.replace('caramelo-quiz-6/\'', "CARAMELO-QUIZ-OFICIAL-GAME/6/'").replace('href="https://luciaocchialini-cmyk.github.io/${r}/" target="_blank" rel="noopener"', 'href="../${i}/"').replace('src="icons/serie/${i}.png"', 'src="../${i}/icons/${{ 1: \'caramelo-quiz\', copa: \'caramelo-quiz-copa\' }[i] || \'caramelo-quiz-\' + i}-180.png"')
-        assert 'CARAMELO-QUIZ-OFICIAL-GAME/6/' in j and '../${i}/"' in j and '../${i}/icons' in j
     assert a == b == c == 1, (n, a, b, c)
     open(f'{para}/index.html', 'w').write(h); open(f'{para}/jogo.js', 'w').write(j)
     p = open(f'{para}/perguntas.js').read()
-    total = 51 if n == '6' else int(subprocess.check_output(['node', '-e', p + ';console.log(PERGUNTAS.length)'], text=True))
+    total = int(subprocess.check_output(['node', '-e', p + ';console.log(PERGUNTAS.length)'], text=True))
     lista.append(dict(n=n, id=re.search(r"id: '([^']*)'", p)[1], total=total, sub=sub, en=en, icone=f'{n}/icons/' + next(x for x in os.listdir(f'{para}/icons') if x.endswith('-180.png'))))
 open(f'{AQUI}/jogos.js', 'w').write('/* Feito por atualiza.py */\nconst SERIE = ' + json.dumps(lista, ensure_ascii=False, indent=1) + ';\n')
 arq = ['./', 'jogos.js', 'manifest.webmanifest', 'icons/caramelo-serie-180.png', 'icons/caramelo-serie-192.png', 'fontes/caramelo-paint.woff2']
