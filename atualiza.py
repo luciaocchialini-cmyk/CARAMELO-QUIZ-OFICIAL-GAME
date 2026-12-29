@@ -27,12 +27,12 @@ for n, pasta, sub, en in JOGOS:
     total = int(subprocess.check_output(['node', '-e', p + ';console.log(PERGUNTAS.length)'], text=True))
     lista.append(dict(n=n, id=re.search(r"id: '([^']*)'", p)[1], total=total, sub=sub, en=en, icone=f'{n}/icons/' + next(x for x in os.listdir(f'{para}/icons') if x.endswith('-180.png'))))
 open(f'{AQUI}/jogos.js', 'w').write('/* Feito por atualiza.py */\nconst SERIE = ' + json.dumps(lista, ensure_ascii=False, indent=1) + ';\n')
-arq = ['./', 'jogos.js', 'manifest.webmanifest', 'icons/caramelo-serie-180.png', 'icons/caramelo-serie-192.png', 'fontes/caramelo-paint.woff2']
+arq = ['./', 'jogos.js', 'abertura.js', 'manifest.webmanifest', 'icons/caramelo-serie-180.png', 'icons/caramelo-serie-192.png', 'fontes/caramelo-paint.woff2']
 for n, *_ in JOGOS:
     for d, _, fs in os.walk(f'{AQUI}/{n}'):
         for f in sorted(fs): r = os.path.relpath(f'{d}/{f}', AQUI); arq.append(f'{n}/' if f == 'index.html' else r)
 sw = open(f'{PAI}/caramelo-quiz-6/sw.js').read()
-sw = re.sub(r"const CACHE = '[^']*'", "const CACHE = 'caramelo-quiz-serie-v1'", sw)
+sw = re.sub(r"const CACHE = '[^']*'", "const CACHE = 'caramelo-quiz-serie-v2'", sw)
 sw = re.sub(r'const ARQUIVOS = \[.*?\];', lambda _: 'const ARQUIVOS = ' + json.dumps(arq, ensure_ascii=False) + ';', sw, flags=re.S)
 open(f'{AQUI}/sw.js', 'w').write(sw)
 print([(x['n'], x['total']) for x in lista], len(arq))

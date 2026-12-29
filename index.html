@@ -34,9 +34,24 @@ a:focus-visible,button:focus-visible{outline:4px solid #1b62d1;outline-offset:3p
 .baixo{text-align:center;margin:20px 0 14px}
 footer{font:14px/1.4 Arial,sans-serif;text-align:center}footer a{color:inherit}
 @media(max-width:600px){header{grid-template-columns:1fr 1fr;gap:4px 30px;margin-bottom:12px}h1{grid-column:1/-1;grid-row:1}header svg{max-width:92px}#jogos{gap:10px}#jogos img{width:min(100%,104px)}#jogos b{font-size:21px}}
+
+/* Tela de carregamento (abertura.js) */
+#abertura{position:fixed;inset:0;z-index:50;background:#fff;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;user-select:none;-webkit-user-select:none}#abertura[hidden]{display:none}
+.ab-titulo{position:absolute;top:2.5vh;left:0;right:0;text-align:center;font-size:min(19vw,13vh,150px);line-height:.85;-webkit-text-stroke:.022em;opacity:0;z-index:4}.ab-titulo span{display:block;font-size:.8em}
+.ab-num{position:absolute;top:9vh;font-size:min(34vw,22vh);line-height:1;color:#ffd21f;-webkit-text-stroke:.09em #000;paint-order:stroke fill}
+.ab-palco{position:relative;width:100%;height:min(52vh,460px);margin-top:18vh;overflow:visible}.ab-chao{position:absolute;left:0;right:0;bottom:0;height:17%;border-top:7px solid #000;background:repeating-linear-gradient(115deg,transparent 0 60px,#0002 60px 66px) 0 0/146px 100%;transition:background-color .3s}
+.ab-obj{position:absolute;left:0;bottom:15%;width:min(27vw,150px,20vh);will-change:transform}#abertura .des{width:100%;height:auto;display:block}
+.ab-cao{position:absolute;left:0;bottom:8%;width:min(44vw,260px,33vh);transform-origin:50% 100%;z-index:2;will-change:transform}.ab-cao svg{width:100%;height:auto;display:none;overflow:visible}
+.ab-gato{position:absolute;left:0;bottom:10%;width:min(32vw,190px,24vh);z-index:3}
+.ab-balao{position:absolute;z-index:5;padding:6px 14px;border:5px solid #000;border-radius:18px;background:#fff;font-weight:400;font-size:min(6vw,32px);line-height:1.1;opacity:0}.ab-balao.dir{right:4%;bottom:72%}.ab-balao.esq{left:22%;bottom:78%}
+.ab-baixo{width:min(88vw,560px);text-align:center;z-index:3}.ab-baixo p{margin:0 0 8px;font-size:min(6.4vw,32px)}.ab-barra{position:relative;height:44px;border:6px solid #7c3a10;border-radius:8px;overflow:hidden;background:#fff}.ab-barra i{display:block;height:100%;background:#d98c3b}.ab-barra b{position:absolute;inset:0;display:grid;place-items:center;font-weight:400;font-size:24px;line-height:1}
+.ab-papel{position:absolute;inset:0;pointer-events:none;z-index:5}.ab-papel i{position:absolute;top:-24px;width:13px;height:20px;border:3px solid #000}
+@media(max-height:500px){.ab-num,.ab-titulo{top:2vh}.ab-num{right:16%}.ab-barra{height:34px}}
+#ab-pular{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));min-height:42px;border-width:4px;background:#fff;font-size:17px;z-index:6}
 </style>
 </head>
 <body>
+<div id="abertura"></div>
 <main>
   <div class="topo"><button id="idioma"></button></div>
   <header><div id="c1"></div><h1>Caramelo<span>Quiz</span><small data-en="All the games">A Série Completa</small></h1><div id="c2"></div></header>
@@ -46,6 +61,7 @@ footer{font:14px/1.4 Arial,sans-serif;text-align:center}footer a{color:inherit}
 </main>
 <script src="6/desenhos.js"></script>
 <script src="jogos.js"></script>
+<script src="abertura.js"></script>
 <script>
 const $ = i => document.getElementById(i), le = id => { try { return JSON.parse(localStorage.getItem(id)) || {}; } catch { return {}; } }, grava = (id, m) => { try { localStorage.setItem(id, JSON.stringify(m)); } catch {} };
 let en = (le('caramelo-serie').idioma || (/^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en')) === 'en';
@@ -63,6 +79,10 @@ function pinta() {
 $('idioma').onclick = () => { en = !en; const idioma = en ? 'en' : 'pt'; grava('caramelo-serie', { idioma }); SERIE.forEach(j => grava(j.id, { ...le(j.id), idioma })); pinta(); }; // vale para todos os jogos
 $('sorteia').onclick = () => location.href = SERIE[Math.floor(Math.random() * SERIE.length)].n + '/';
 $('c1').innerHTML = caramelo(['oculos', 'gravata']); $('c2').innerHTML = caramelo(['capa', 'coroa']);
+/* A abertura aparece ao abrir o app, e não ao voltar de um jogo */
+let viu = false; try { viu = sessionStorage.getItem('abertura'); sessionStorage.setItem('abertura', 1); } catch {}
+if (viu && location.hash !== '#abertura') $('abertura').hidden = true;
+else { const m = document.querySelector('main'); m.inert = true; abertura(en, () => { m.inert = false; }); }
 pinta(); addEventListener('pageshow', pinta); // atualiza os recordes ao voltar de um jogo
 if (location.hostname.endsWith('github.io') && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
