@@ -22,8 +22,8 @@ for n, pasta, sub, en in JOGOS:
     j = open(f'{para}/jogo.js').read()
     j, c = re.subn(r"register\('sw\.js'\)", "register('../sw.js')", j)
     if n == '6':
-        j = j.replace('caramelo-quiz-6/\'', "caramelo-quiz-serie/6/'").replace('href="https://luciaocchialini-cmyk.github.io/${r}/" target="_blank" rel="noopener"', 'href="../${i}/"').replace('src="icons/serie/${i}.png"', 'src="../${i}/icons/${{ 1: \'caramelo-quiz\', copa: \'caramelo-quiz-copa\' }[i] || \'caramelo-quiz-\' + i}-180.png"')
-        assert 'caramelo-quiz-serie/6/' in j and '../${i}/"' in j and '../${i}/icons' in j
+        j = j.replace('caramelo-quiz-6/\'', "CARAMELO-QUIZ-OFICIAL-GAME/6/'").replace('href="https://luciaocchialini-cmyk.github.io/${r}/" target="_blank" rel="noopener"', 'href="../${i}/"').replace('src="icons/serie/${i}.png"', 'src="../${i}/icons/${{ 1: \'caramelo-quiz\', copa: \'caramelo-quiz-copa\' }[i] || \'caramelo-quiz-\' + i}-180.png"')
+        assert 'CARAMELO-QUIZ-OFICIAL-GAME/6/' in j and '../${i}/"' in j and '../${i}/icons' in j
     assert a == b == c == 1, (n, a, b, c)
     open(f'{para}/index.html', 'w').write(h); open(f'{para}/jogo.js', 'w').write(j)
     p = open(f'{para}/perguntas.js').read()

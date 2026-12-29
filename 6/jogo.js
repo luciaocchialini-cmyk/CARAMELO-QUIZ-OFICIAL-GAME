@@ -2,7 +2,7 @@
 {
 const $ = id => document.getElementById(id);
 const TOTAL = 51, SECRETA = 51; // a pergunta 51 é secreta: só para quem zera no Clássico ou no Pesadelo
-const SITE = 'https://luciaocchialini-cmyk.github.io/caramelo-quiz-serie/6/';
+const SITE = 'https://luciaocchialini-cmyk.github.io/CARAMELO-QUIZ-OFICIAL-GAME/6/';
 
 /* ---------- Idioma ----------
    T`texto` devolve a versão em inglês (ingles.js) quando o jogo está em inglês. */
