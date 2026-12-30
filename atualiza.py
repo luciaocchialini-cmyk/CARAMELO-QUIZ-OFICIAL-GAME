@@ -4,7 +4,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); PAI = os.path.dirname(AQUI)
 JOGOS = [('1', 'genio-quiz-caramelo-1', 'O começo da confusão', 'Where it all began'), ('2', 'genio-quiz-caramelo-2', 'Muito mais trollagem', 'A lot more trolling'),
          ('3', 'caramelo-quiz-3', 'Só futebol', 'All about soccer'), ('copa', 'caramelo-quiz-copa', 'Especial com Rodrigo', 'Special with Rodrigo'),
          ('4', 'caramelo-quiz-4', 'Bairro do Caramelo', "Caramelo's Neighborhood"), ('5', 'caramelo-quiz-5', 'A Torre Impossível', 'The Impossible Tower'), ('6', 'caramelo-quiz-6', 'A Coroa Roubada', 'The Stolen Crown'),
-         ('7', 'caramelo-quiz-7', 'A Virada', "New Year's Eve")]
+         ('7', 'caramelo-quiz-7', 'A Virada', "New Year's Eve"),('8', 'caramelo-quiz-8', 'O Coelho Falso', "The Fake Bunny")]
 lista = []
 for n, pasta, sub, en in JOGOS:
     de, para = f'{PAI}/{pasta}', f'{AQUI}/{n}'
@@ -33,7 +33,7 @@ for n, *_ in JOGOS:
     for d, _, fs in os.walk(f'{AQUI}/{n}'):
         for f in sorted(fs): r = os.path.relpath(f'{d}/{f}', AQUI); arq.append(f'{n}/' if f == 'index.html' else r)
 sw = open(f'{PAI}/caramelo-quiz-6/sw.js').read()
-sw = re.sub(r"const CACHE = '[^']*'", "const CACHE = 'caramelo-quiz-serie-v3'", sw)
+sw = re.sub(r"const CACHE = '[^']*'", "const CACHE = 'caramelo-quiz-serie-v4'", sw)
 sw = re.sub(r'const ARQUIVOS = \[.*?\];', lambda _: 'const ARQUIVOS = ' + json.dumps(arq, ensure_ascii=False) + ';', sw, flags=re.S)
 open(f'{AQUI}/sw.js', 'w').write(sw)
 print([(x['n'], x['total']) for x in lista], len(arq))
