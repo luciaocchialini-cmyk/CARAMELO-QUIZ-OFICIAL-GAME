@@ -55,5 +55,13 @@ const SERIE = [
   "sub": "A Coroa Roubada",
   "en": "The Stolen Crown",
   "icone": "6/icons/caramelo-quiz-6-180.png"
+ },
+ {
+  "n": "7",
+  "id": "caramelo-quiz-7",
+  "total": 51,
+  "sub": "A Virada",
+  "en": "New Year's Eve",
+  "icone": "7/icons/caramelo-quiz-7-180.png"
  }
 ];
