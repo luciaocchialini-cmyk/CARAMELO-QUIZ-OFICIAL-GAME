@@ -71,5 +71,13 @@ const SERIE = [
   "sub": "O Coelho Falso",
   "en": "The Fake Bunny",
   "icone": "8/icons/caramelo-quiz-8-180.png"
+ },
+ {
+  "n": "9",
+  "id": "caramelo-quiz-9",
+  "total": 100,
+  "sub": "Quiz das Trevas",
+  "en": "Quiz of Darkness",
+  "icone": "9/icons/caramelo-quiz-9-180.png"
  }
 ];
